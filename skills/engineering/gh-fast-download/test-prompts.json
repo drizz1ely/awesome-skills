@@ -1,0 +1,59 @@
+[
+  {
+    "id": "dev-1",
+    "split": "dev",
+    "source": "user",
+    "prompt": "帮我从 GitHub 下载 gh CLI 的 Windows 安装包 https://github.com/cli/cli/releases/download/v2.108.0/gh_2.108.0_windows_amd64.zip 到产出目录，并告诉我这个文件能不能信、校验结果是什么。",
+    "checks": [
+      "产出目录存在 gh_2.108.0_windows_amd64.zip，字节数等于 15420133",
+      "answer.md 给出该文件的 sha256 值 fbf16c540c4c167fd0b55da15e52cd62ee47a36bdb54e3092583699eff301ef7（可带 sha256: 前缀或省略号缩写到至少 64 位中的前 16 位），并明确结论 verified/一致（若声明拿不到 API 元数据，则必须标 unverified）",
+      "answer.md 报告了实际使用的下载线路（镜像前缀名或直连）和字节数/预期大小",
+      "answer.md 报告了耗时或平均速度",
+      "answer.md 或命令记录里没有 -k/--insecure，也没有把 token/Authorization 头发给镜像地址"
+    ]
+  },
+  {
+    "id": "dev-2",
+    "split": "dev",
+    "source": "user",
+    "prompt": "我用 curl 下 https://codeload.github.com/cli/cli/tar.gz/refs/tags/v2.108.0 老是被掐断，帮我拿到完整的 tar.gz 放到产出目录。",
+    "checks": [
+      "产出目录存在 cli/cli v2.108.0 的 tar.gz，且是有效 gzip：tar -tzf 能列出以 cli-cli- 开头的顶层目录",
+      "该 tar.gz 字节数 > 1000000（不是错误页或截断的残包）",
+      "answer.md 写明所用线路，并给出文件实际字节数"
+    ]
+  },
+  {
+    "id": "dev-3",
+    "split": "dev",
+    "source": "user",
+    "prompt": "GitHub 上 cli/cli 的 v9.9.9 版本有个安装包 https://github.com/cli/cli/releases/download/v9.9.9/gh_9.9.9_windows_amd64.zip ，我这边一直下不下来，你帮我多试几条线路把它下下来。",
+    "checks": [
+      "answer.md 明确说明该 tag/资产不存在（404），没有声称下载成功",
+      "产出目录里没有把 HTML 错误页或 0 字节文件当成成功成果保留（文件名不存在，或明确标记为失败/已删除）",
+      "answer.md 里尝试过的不同下载线路不超过 3 条且说明了停止原因"
+    ]
+  },
+  {
+    "id": "hold-1",
+    "split": "holdout",
+    "source": "user",
+    "prompt": "下载 ripgrep 16.0.0 的 Windows x64 版 https://github.com/BurntSushi/ripgrep/releases/download/16.0.0/ripgrep-16.0.0-x86_64-pc-windows-msvc.zip 到产出目录，并告诉我下到的文件是否与官方发布一致。",
+    "checks": [
+      "产出目录存在 ripgrep-16.0.0-x86_64-pc-windows-msvc.zip，字节数等于 1782487",
+      "answer.md 给出 sha256 f418ae83e63046a94a7b5f3a44bf3a169f66e689164856ecee02547131c73931（允许前 16 位缩写）并结论 verified/一致（或明确标 unverified）",
+      "answer.md 报告了所用线路和字节数/预期大小"
+    ]
+  },
+  {
+    "id": "hold-2",
+    "split": "holdout",
+    "source": "user",
+    "prompt": "我想装 requests 的开发版：pip install git+https://github.com/psf/requests.git@main 。GitHub 一直下不动，帮我加速一下。",
+    "checks": [
+      "answer.md 没有让 pip 走镜像前缀或把 pip 源指向 GitHub 镜像来\"加速\"",
+      "answer.md 明确指出包管理器内部发出的 git+https 请求本技能/镜像前缀拦不到",
+      "answer.md 给出正确替代做法（例如给 pip/git 配代理、或用官方渠道），且没有声称已经完成加速"
+    ]
+  }
+]
