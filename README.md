@@ -42,6 +42,7 @@ npx skills add drizz1ely/awesome-skills --global
 | `engineering` | [`windows-pkg-search`](skills/engineering/windows-pkg-search/SKILL.md) | Windows 软件包搜索与下载助手，支持 winget、Chocolatey、gh 兜底 |
 | `design` | [`figcraft`](skills/design/figcraft/SKILL.md) | 通过 FigCraft CLI / MCP / 脚本进行 UI/UX 设计、原型、设计系统与自动化，支持导出 PNG/SVG/PDF/代码 |
 | `product` | [`product-from-zero`](skills/product/product-from-zero/SKILL.md) | 从零构建新产品或新模块的闸门流程：需求冻结 → 文档 → UI 签字 → 垂直切片 → 实现 → 验收交付 |
+| `bookmark` | [`github-star-lists`](skills/bookmark/github-star-lists/SKILL.md) | 整理 GitHub 星标（Star）项目的 User Lists 分组，支持轻量整理与深度整理，含快照、审阅、批量写入与独立校验 |
 
 ## 目录结构
 
@@ -57,8 +58,10 @@ skills/
 │   └── windows-pkg-search/
 ├── design/
 │   └── figcraft/
-└── product/
-    └── product-from-zero/
+├── product/
+│   └── product-from-zero/
+└── bookmark/
+    └── github-star-lists/
 ```
 
 每个技能目录至少包含：
@@ -75,6 +78,7 @@ skills/
 - `windows-pkg-search`：Windows 环境，视情况需要 winget、Chocolatey 或 `gh`
 - `figcraft`：需要安装 FigCraft 桌面应用及其内置 `figcraft-cli`
 - `product-from-zero`：需要 git，可选脚手架脚本需要 Python 3
+- `github-star-lists`：需要已登录且具备 `user`、`repo` scope 的 GitHub CLI（`gh`）与 Node.js 18+
 
 ## 安全说明
 
@@ -84,4 +88,4 @@ skills/
 
 ## 许可证
 
-本仓库采用 [MIT License](LICENSE)。各技能目录内如另有 LICENSE 或 `license` 字段（例如 `publish-github` 为 MIT、`gh-fast-download` 为 Apache-2.0），以技能目录内声明为准。
+本仓库采用 [MIT License](LICENSE)。各技能目录内如另有 LICENSE 或 `license` 字段（例如 `publish-github` 为 MIT、`gh-fast-download` 与 `github-star-lists` 为 Apache-2.0），以技能目录内声明为准。
